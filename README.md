@@ -2,7 +2,7 @@
 
 ### `README.md` — Consultas Analíticas e Informe de Estructura Organizacional (`HR`)
 
-Este segundo documento organiza las dos consultas de agregación y el informe final ejecutados sobre el esquema `HR` de Oracle Live SQL, explicando los criterios técnicos visibles en cada bloque[cite: 1].
+Este documento organiza las dos consultas de agregación y el informe final ejecutados sobre el esquema `HR` de Oracle Live SQL, explicando los criterios técnicos visibles en cada bloque.
 
 ```markdown
 # Análisis Salarial y Estructura Organizacional — Esquema HR (Oracle SQL)
