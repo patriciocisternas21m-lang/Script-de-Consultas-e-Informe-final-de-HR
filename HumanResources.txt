@@ -1,0 +1,76 @@
+Prueba realizado por Patricio Cisternas
+
+
+--------------- Consulta 1 ---------------
+
+SELECT d.department_id AS codigo_departamento,
+       d.department_name AS nombre_departamento,
+       TO_CHAR(AVG(e.salary), 'FM999990.00') AS salario_promedio
+FROM hr.departments d
+JOIN hr.employees e
+       ON e.department_id = d.department_id
+GROUP BY d.department_id, d.department_name
+HAVING AVG(e.salary) >= 9000
+ORDER BY salario_promedio DESC;
+
+
+--------------- Consulta 2 ---------------
+
+SELECT d.department_id AS codigo_departamento,
+       d.department_name AS nombre_departamento,
+       MIN(e.salary) AS salario_minimo
+FROM hr.departments d
+JOIN hr.employees e
+       ON e.department_id = d.department_id
+GROUP BY d.department_id, d.department_name
+ORDER BY d.department_id;
+
+
+--------------- Informe ---------------
+
+SELECT d.department_id AS codigo_departamento,
+       d.department_name AS nombre_departamento,
+       COUNT(e.employee_id) AS cantidad_empleados,
+       NVL(SUM(e.salary), 0) AS masa_salarial_mensual
+FROM hr.departments d
+LEFT JOIN hr.employees e
+       ON e.department_id = d.department_id
+GROUP BY d.department_id, d.department_name
+ORDER BY cantidad_empleados DESC,
+         d.department_name ASC;--------------- Consulta 1 ---------------
+
+SELECT d.department_id AS codigo_departamento,
+       d.department_name AS nombre_departamento,
+       TO_CHAR(AVG(e.salary), 'FM999990.00') AS salario_promedio
+FROM hr.departments d
+JOIN hr.employees e
+       ON e.department_id = d.department_id
+GROUP BY d.department_id, d.department_name
+HAVING AVG(e.salary) >= 9000
+ORDER BY salario_promedio DESC;
+
+
+--------------- Consulta 2 ---------------
+
+SELECT d.department_id AS codigo_departamento,
+       d.department_name AS nombre_departamento,
+       MIN(e.salary) AS salario_minimo
+FROM hr.departments d
+JOIN hr.employees e
+       ON e.department_id = d.department_id
+GROUP BY d.department_id, d.department_name
+ORDER BY d.department_id;
+
+
+--------------- Informe ---------------
+
+SELECT d.department_id AS codigo_departamento,
+       d.department_name AS nombre_departamento,
+       COUNT(e.employee_id) AS cantidad_empleados,
+       NVL(SUM(e.salary), 0) AS masa_salarial_mensual
+FROM hr.departments d
+LEFT JOIN hr.employees e
+       ON e.department_id = d.department_id
+GROUP BY d.department_id, d.department_name
+ORDER BY cantidad_empleados DESC,
+         d.department_name ASC;
